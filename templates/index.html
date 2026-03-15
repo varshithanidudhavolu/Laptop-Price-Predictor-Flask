@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Laptop Price Predictor Pro</title>
+</head>
+<body>
+    <div class="main-container">
+        {% if not prediction_text %}
+            <h1>🔮 Laptop Price Predictor</h1>
+            <form action="/predict" method="post">
+                <div class="grid">
+                    <div class="col">
+                        <label>Original Market Price (₹)</label>
+                        <input type="number" name="actual_p" value="60000" required>
+                        
+                        <label>Select Laptop Brand</label>
+                        <select name="brand">
+                            <option>Acer</option><option>Apple</option><option>Asus</option>
+                            <option>Dell</option><option>HP</option><option>Lenovo</option>
+                        </select>
+
+                        <label>Select Processor Type</label>
+                        <select name="core">
+                            <option>i3</option><option>i5</option><option>i7</option>
+                            <option>Ryzen 5</option><option>Ryzen 7</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Expected Discount (%)</label>
+                        <input type="range" name="saving_p" min="0" max="100" value="15" oninput="this.nextElementSibling.value = this.value">
+                        <output style="color: #00d4ff; font-weight: bold;">15</output>%
+                        
+                        <label>RAM Memory (GB)</label>
+                        <select name="ram">
+                            <option value="4">4</option><option value="8" selected>8</option>
+                            <option value="16">16</option><option value="32">32</option>
+                        </select>
+
+                        <label>SSD Storage (GB)</label>
+                        <select name="storage">
+                            <option value="128">128</option><option value="256" selected>256</option>
+                            <option value="512">512</option><option value="1024">1024</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="predict-btn">PREDICT NOW</button>
+            </form>
+        {% else %}
+            <div class="result-screen">
+                <div class="price-card">
+                    <h2 style="color: #00d4ff; font-size: 2.5rem;">Estimated Price</h2>
+                    <span class="big-price">{{ prediction_text }}</span>
+                    <p style="font-size: 1.2rem; opacity: 0.9;">Smart Prediction Complete!</p>
+                    <br>
+                    <a href="/" class="back-btn">← Go Back / Predict New</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div class="footer">By Varshitha Nidudhavolu | CSE-AIDS</div>
+</body>
+</html>
